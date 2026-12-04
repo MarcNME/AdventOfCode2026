@@ -3,11 +3,10 @@ package days
 import Solution
 import readInputAsLines
 
-//TODO: Change class name
-class Day00 : Day {
+class Day02 : Day {
     override fun runDay(): List<Solution> {
         // TODO: Change used input files
-        val fileNames = listOf("day00_example.txt", "day00.txt")
+        val fileNames = listOf("day02_example.txt", "day02.txt")
         val solutions = mutableListOf<Solution>()
         for (fileName in fileNames) {
             val input = readInputAsLines(fileName)
