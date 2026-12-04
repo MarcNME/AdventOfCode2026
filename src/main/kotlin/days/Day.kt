@@ -1,0 +1,14 @@
+package days
+
+import Solution
+
+interface Day {
+    fun runDay(): List<Solution>
+
+    companion object {
+        fun getAllDays() =
+            listOf(
+                Day01(),
+            )
+    }
+}
