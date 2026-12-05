@@ -9,6 +9,7 @@ interface Day {
         fun getAllDays() =
             listOf(
                 Day01(),
+                Day02(),
             )
     }
 }
