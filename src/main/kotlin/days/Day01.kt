@@ -3,6 +3,7 @@ package days
 import Solution
 import multiply
 import readInputAsLines
+import kotlin.system.measureTimeMillis
 
 class Day01 : Day {
     override fun runDay(): List<Solution> {
@@ -11,7 +12,17 @@ class Day01 : Day {
         val solutions = mutableListOf<Solution>()
         for (fileName in fileNames) {
             val input = readInputAsLines(fileName)
-            solutions.add(Solution(this.javaClass.simpleName, fileName, part1(input), part2(input)))
+
+            var solution1: Number
+            var solution2: Number
+            val time1 = measureTimeMillis {
+                solution1 = part1(input)
+            }
+            val time2 = measureTimeMillis {
+                solution2 = part2(input)
+            }
+
+            solutions.add(Solution(this.javaClass.simpleName, fileName, solution1, time1,solution2, time2))
         }
 
         return solutions

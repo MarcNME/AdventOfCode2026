@@ -4,6 +4,7 @@ import Solution
 import readInputAsLines
 import readInputAsString
 import java.util.stream.IntStream.range
+import kotlin.system.measureTimeMillis
 
 class Day02 : Day {
     override fun runDay(): List<Solution> {
@@ -12,7 +13,17 @@ class Day02 : Day {
         val solutions = mutableListOf<Solution>()
         for (fileName in fileNames) {
             val input = readInputAsString(fileName).removeSuffix("\n")
-            solutions.add(Solution(this.javaClass.simpleName, fileName, part1(input), part2(input)))
+
+            var solution1: Number
+            var solution2: Number
+            val time1 = measureTimeMillis {
+                solution1 = part1(input)
+            }
+            val time2 = measureTimeMillis {
+                solution2 = part2(input)
+            }
+
+            solutions.add(Solution(this.javaClass.simpleName, fileName, solution1, time1,solution2, time2))
         }
 
         return solutions
